@@ -4,6 +4,7 @@ Application web pour préparer les examens de kyu : vocabulaire, techniques, phi
 
 - `data.js` : mots, techniques, fiches et questions. C'est le fichier à modifier pour corriger le contenu.
 - `app.js` : leçons, jeu et affichage.
+- `pas.js` : animation des déplacements (`PAS` contient les étapes).
 - `voix.mp3` et `audio.js` : prononciations et leur position dans le fichier.
 - `sw.js` : fonctionnement hors ligne.
 
