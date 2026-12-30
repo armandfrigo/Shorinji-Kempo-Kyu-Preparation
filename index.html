@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Révision Shorinji Kempo</title>
+<meta name="description" content="Réviser les examens de kyu de Shorinji Kempo : vocabulaire, techniques, philosophie et jeux.">
+<meta name="theme-color" content="#d93a22"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Kempo">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--red:light-dark(#d93a22,#b32f1b);--bg:light-dark(#fff,#161312);--ink:light-dark(#1b1413,#f6efec);--soft:light-dark(#6a5b57,#b9aaa5);--pane:light-dark(#fbebe6,#2a1f1c);--line:light-dark(#e8cfc7,#47352f);--teal:light-dark(#0f5257,#7fd0d2);--ok:light-dark(#d9efec,#12393b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,8vw,48px);line-height:1.05;font-weight:900}h2{font-size:25px;line-height:1.15;font-weight:900}h3{font-size:18px;line-height:1.25}
+button,input,select,textarea{font:inherit;color:inherit}button,select,summary,nav a{cursor:pointer}
+.w{max-width:860px;margin:auto;padding:24px 16px}.w>*+*{margin-top:14px}.s{color:var(--soft);font-size:14px}
+.b{min-height:48px;border:0;border-radius:14px;padding:10px 20px;font-weight:900;background:var(--teal);color:var(--bg)}.b.l{background:var(--pane);color:var(--ink)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--red);color:#fff;overflow:hidden}header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:8px;align-items:end;padding-bottom:0}
+header .w>*{margin:0}header .t{padding-bottom:24px;display:grid;gap:12px;justify-items:start}header svg{width:100%;display:block}
+header label{font-size:14px}header select{display:block;min-height:46px;margin-top:4px;border:2px solid #fff;border-radius:12px;background:transparent;padding:6px 12px;font-weight:700;font-size:16px}header option{color:#1b1413}
+header .b{background:#fff;color:#a3240f}
+@media(max-width:480px){header .w{grid-template-columns:minmax(0,1fr) 122px}}
+</style>
+<header><div class="w"><div class="t"><h1>Révision Shorinji Kempo</h1><label for="kyu">Je prépare le<select id="kyu"><option value="6">6e kyu</option><option value="5" selected>5e kyu</option><option value="4">4e kyu</option><option value="3">3e kyu</option><option value="2">2e kyu</option><option value="1">1er kyu</option></select></label><button class="b" id="go">Séance du jour</button><p id="stat"></p></div>
+<svg viewBox="0 0 190 250" role="img" aria-label="Pratiquant en salut gassho"><circle cx="95" cy="112" r="92" fill="#f0715a"/><path d="M62 150h66l10 100H52z" fill="#e9ded9"/><path d="M95 150h33l10 100H100z" fill="#d3c4bd"/><path d="M52 92q43-22 86 0l-6 84H58z" fill="#fff"/><path d="M95 84q26 0 43 8l-6 84H95z" fill="#efe5e1"/><path d="M78 84l17 40 17-40" fill="none" stroke="#1b1413" stroke-width="3"/><rect x="56" y="152" width="78" height="13" rx="3" fill="#1b1413"/><path d="M90 160l-10 34 9 2 8-32zM98 160l10 32-9 3-8-31z" fill="#1b1413"/><circle cx="95" cy="52" r="27" fill="#f3c7a6"/><path d="M68 50q0-31 27-31t27 31q-8-15-27-15T68 50z" fill="#1b1413"/><path d="M83 54h7M100 54h7" stroke="#1b1413" stroke-width="3" stroke-linecap="round"/><path d="M54 96L22 84 88 72v12zM136 96l32-12-66-12v12z" fill="#fff"/><path d="M136 96l32-12-66-12v12z" fill="#efe5e1"/><path d="M87 86q-2-22 8-34 10 12 8 34z" fill="#f3c7a6" stroke="#c98f6b" stroke-width="1.5"/><path d="M95 54v32" stroke="#c98f6b" stroke-width="1.5"/></svg></div></header>
+<style>
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{min-height:58px;display:grid;place-items:center;text-decoration:none;color:var(--soft);font-weight:700;font-size:14px;border-top:4px solid transparent}nav a[aria-current]{color:var(--red);border-color:var(--red)}
+.path{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}.u{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;text-align:start;border:0;border-radius:18px;background:var(--pane);padding:12px;min-height:82px}
+.u i{font-style:normal;font-weight:900;font-size:24px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--red) var(--p),var(--line) 0);position:relative}.u i b{position:absolute;inset:5px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;border:2px solid var(--line);background:none;border-radius:99px;padding:6px 16px;font-weight:700}.chips [aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+input,textarea{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;font-size:16px}
+details{border-top:2px solid var(--line)}summary{list-style:none;padding:14px 0;display:flex;gap:12px;justify-content:space-between;align-items:center}summary::-webkit-details-marker{display:none}summary small{display:block;color:var(--soft);font-size:14px}
+.tag{flex:none;font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--pane)}.tag.j{background:var(--ok)}
+.d{padding-bottom:22px;display:grid;gap:14px}.d ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:n}.d li{counter-increment:n;display:grid;grid-template-columns:30px minmax(0,1fr) 88px;gap:10px;align-items:center}.d li::before{content:counter(n);font-weight:900;color:var(--red);font-size:20px}
+.f{display:flex;gap:4px;font-size:13px;text-align:center}.f span{flex:1;border-radius:8px;padding:4px 0;background:var(--pane)}.f .on{background:var(--teal);color:var(--bg);font-weight:900}
+.warn{background:var(--pane);border-radius:12px;padding:12px}.two{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.voc{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;border-top:2px solid var(--line);padding:8px 0}.say{width:44px;height:44px;border:0;border-radius:50%;background:var(--pane);display:grid;place-items:center;flex:none}.say svg{width:20px;fill:var(--red)}
+.ck{display:flex;gap:12px;align-items:center;min-height:48px;border-top:2px solid var(--line);padding:6px 0}.ck input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--red)}
+a{color:var(--teal)}
+</style>
+<main>
+<section id="v-reviser"><div class="w"><button class="play" id="dgo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l10 12H22zM32 58L22 46h20zM6 32l12-10v20zM58 32L46 42V22z" fill="currentColor"/><circle cx="32" cy="32" r="8" fill="currentColor"/></svg><span><h2>Jeu : suis l’ordre</h2><span id="dst"></span></span></button><h2>Choisis une leçon</h2><p class="s">Une erreur revient en fin de séance. Le cercle se remplit quand tu réponds juste plusieurs fois.</p><div class="path" id="path"></div></div></section>
+<section id="v-techniques" hidden><div class="w"><h2 id="tt"></h2><div class="chips" id="fil"></div><input id="tq" type="search" placeholder="Chercher une technique" aria-label="Chercher une technique"><p class="s">Le placement indique où se trouve le poids : pied avant ou arrière. Un point d’interrogation est à valider avec le professeur.</p><div id="tl"></div>
+<p><a href="https://shorinji-kempo-ch.wixstudio.com/shorinji-kempo-s2">Site de la fédération suisse</a></p><h3>Playlists</h3><p class="two"><a href="https://youtube.com/playlist?list=PLnyre0dSlc8duZz0ZZnUGVP4hptrRWkE8">Playlist 1</a><a href="https://youtube.com/playlist?list=PLnyre0dSlc8cfPbzOqc2CDFVJLDN_KGMX">Playlist 2</a><a href="https://youtube.com/playlist?list=PL0xEtIZ6cvVD3mCJ5eRnXZ_DpJz6oIPOF">Playlist 3</a></p></div></section>
+<section id="v-mots" hidden><div class="w"><h2>Les mots du dojo</h2><input id="vq" type="search" placeholder="Chercher en japonais ou en français" aria-label="Chercher un mot"><div id="vl"></div><p class="s">Voix de synthèse : « Mei », MMDAgent Project Team, Nagoya Institute of Technology, licence CC BY 3.0.</p></div></section>
+<section id="v-examen" hidden><div class="w" id="ex"></div></section>
+</main>
+<nav aria-label="Rubriques"><a href="#reviser">Réviser</a><a href="#techniques">Techniques</a><a href="#mots">Mots</a><a href="#examen">Examen</a></nav>
+<style>
+#g{position:fixed;inset:0;z-index:9;background:var(--bg);overflow:auto}#g .w{min-height:100%;display:flex;flex-direction:column;max-width:620px}
+.bar{display:flex;gap:12px;align-items:center}.bar div{flex:1;height:14px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--red);transition:width .25s}
+.q{font-size:clamp(28px,8vw,42px);font-weight:900;line-height:1.1;overflow-wrap:anywhere}.q.m{font-size:23px;line-height:1.25}
+.o{display:grid;gap:10px}.o.p{grid-template-columns:1fr 1fr}.o button{min-height:58px;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:var(--bg);padding:10px 14px;font-weight:700;text-align:start}.o .sel{border-color:var(--teal);background:var(--ok)}.o .good{border-color:var(--teal);background:var(--ok)}.o .bad{border-color:var(--red);background:var(--pane)}.o .done{opacity:.35}
+#fb{margin-top:auto;padding-top:18px;display:grid;gap:12px}
+</style>
+<div id="g" role="dialog" aria-modal="true" aria-label="Séance" hidden><div class="w"><div class="bar"><button class="b l" id="quit">Quitter</button><div><i id="pb"></i></div></div><p class="s" id="qa"></p><div class="two"><p class="q" id="qq" tabindex="-1"></p><span id="qs"></span></div><div class="o" id="qo"></div><div id="fb" aria-live="polite"></div></div></div>
+<p id="novoice" role="status" hidden style="pointer-events:none;position:fixed;inset:auto 16px 80px;z-index:10;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px"></p>
+<style>
+.play{width:100%;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;text-align:start;border:0;border-radius:20px;padding:18px;background:var(--teal);color:var(--bg)}
+#d{position:fixed;inset:0;z-index:9;background:var(--bg);overflow:auto}#d .w{max-width:520px;display:grid;gap:12px;padding-block:14px}#d .w>*{margin:0}
+#mat{width:100%;max-height:34vh;border-radius:16px;display:block}#me,#ta{transition:transform .35s}#me.no{animation:sh .3s}@keyframes sh{25%{translate:-5px}75%{translate:5px}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;width:100%;justify-self:center}.pad button{min-height:62px;border:0;border-radius:16px;background:var(--pane);display:grid;place-items:center;font-weight:900;font-size:14px}.pad button svg{width:30px;fill:var(--red)}.pad button:disabled{opacity:.25}.pad #re{background:var(--red);color:#fff}
+#dm{min-height:52px;font-size:18px}.wd{font-size:26px;line-height:1.15}#d .chips button{padding:4px 13px}
+</style>
+<div id="d" role="dialog" aria-modal="true" aria-label="Jeu suis l’ordre" hidden><div class="w"><div class="two" style="justify-content:space-between"><button class="b l" id="dq">Quitter</button><b id="dsc" aria-live="polite"></b></div><div class="chips" id="dlv"></div><div class="chips" id="dop"><button data-o="txt">Mot écrit</button><button data-o="slow">Voix lente</button></div>
+<svg id="mat" viewBox="0 0 280 200" role="img" aria-label="Tatami vu de dessus, le pratiquant regarde vers le haut"><rect width="280" height="200" fill="#8f9a55"/><g fill="#a3ad66" stroke="#4d5629" stroke-width="2"><path d="M0 0h80v40H0zM80 0h40v80H80zM120 0h80v40h-80zM200 0h40v80h-40zM240 0h40v80h-40zM0 40h40v80H0zM40 40h40v80H40zM120 40h40v80h-40zM160 40h40v80h-40zM80 80h40v80H80zM200 80h80v40h-80zM0 120h80v40H0zM120 120h80v40h-80zM200 120h40v80h-40zM240 120h40v80h-40zM0 160h80v40H0zM80 160h80v40H80zM160 160h40v40h-40z"/></g>
+<g id="me"><ellipse cx="2" cy="4" rx="19" ry="15" fill="#4d5629"/><ellipse rx="19" ry="13" fill="#fff"/><path d="M0-13a19 13 0 010 26z" fill="#e6dcd7"/><path d="M-13-7l4-13 6 2-2 12zM13-7l-4-13-6 2 2 12z" fill="#fff" stroke="#d3c4bd"/><circle cx="-6" cy="-20" r="4" fill="#f3c7a6"/><circle cx="6" cy="-20" r="4" fill="#f3c7a6"/><circle r="9" fill="#1b1413"/><path d="M-7-6q7-6 14 0" fill="none" stroke="#f3c7a6" stroke-width="3"/></g></svg>
+<p id="dm" aria-live="polite"></p><div class="pad" id="pad"></div><p class="s">Répète chaque mot à voix haute avant de toucher la flèche. Le pratiquant regarde vers le haut.</p></div></div>
+<script src="audio.js"></script><script src="data.js"></script><script src="app.js"></script><script>navigator.serviceWorker?.register('sw.js').catch(()=>{})</script>
+</body></html>
