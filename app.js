@@ -41,7 +41,7 @@ const ordQ=n=>({t:'ord',id:'o:'+n,a:'Remets les étapes dans l’ordre',q:cap(n)
 const kgQ=n=>{const c=D[n].s.filter(x=>x[1]!=='?');if(!c.length)return null;const s=pick(c,1)[0],m={A:'Sur le pied avant',R:'Sur le pied arrière'};return mc('w:'+n,cap(n)+' : où est le poids ?',s[0],m[s[1]],[m[s[1]==='A'?'R':'A']],{why:D[n].t,small:1})};
 const phQ=p=>mc('p:'+p[1],'Philosophie',p[1],p[2],p[3],{why:p[4],small:1});
 const coQ=n=>({t:'ord',id:'c:'+n,a:'Remets les étapes dans l’ordre',q:cap(n),steps:CO[n][0],why:CO[n][1]});
-const cqQ=c=>mc('c:'+c[0],'Le cours type',c[0],c[1],c[2],{why:c[3],small:1});
+const CV=CQ.filter(c=>c[4]!=='?'),cqQ=c=>mc('c:'+c[0],'Le cours type',c[0],c[1],c[2],{why:c[3],small:1});
 /* leçons */
 const box=i=>S.box[i]||0;
 const lessons=()=>{const k=S.kyu,ts=T.filter(t=>inK(t,k)),L=[];
@@ -49,7 +49,7 @@ const lessons=()=>{const k=S.kyu,ts=T.filter(t=>inK(t,k)),L=[];
  if(k===5){const ns=Object.keys(D);L.push({id:'ordre',n:'Les étapes dans l’ordre',k:'順',ids:ns.map(n=>'o:'+n),q:()=>mix(ns).slice(0,6).map(ordQ)});const wn=ns.filter(n=>kgQ(n));L.push({id:'poids',n:'Où mettre son poids',k:'重',ids:wn.map(n=>'w:'+n),q:()=>mix(wn).map(kgQ)})}
  const phl=(id,n,g,f)=>{const q=P.filter(f);return{id,n,k:'心',g,ids:q.map(p=>'p:'+p[1]),q:()=>mix(q).map(phQ)}};L.push(phl('philo','Philosophie du '+nm(k),'k',p=>p[0]===k));for(const l of L)l.g='k';
  const W=UNITS.map(u=>u.gen?{...u,ids:['grands'],q:()=>Array.from({length:10},numQ)}:{...u,ids:u.w.map(w=>w[0]),q:()=>[...mix(u.w).sort((a,b)=>box(a[0])-box(b[0])).slice(0,8).map(w=>wordQ(u,w)),pairQ(u)]});
- W.unshift({id:'cours',n:'Le cours type',k:'場',ids:[...Object.keys(CO),...CQ.map(c=>c[0])].map(x=>'c:'+x),q:()=>mix([...Object.keys(CO).map(coQ),...pick(CQ,7).map(cqQ)])});for(const w of W)w.g='c';W.push(phl('philo0','Origine et esprit','c',p=>p[0]===6));return[...L,...W]};
+ W.unshift({id:'cours',n:'Le cours type',k:'場',ids:[...Object.keys(CO),...CV.map(c=>c[0])].map(x=>'c:'+x),q:()=>mix([...Object.keys(CO).map(coQ),...pick(CV,7).map(cqQ)])});for(const w of W)w.g='c';W.push(phl('philo0','Origine et esprit','c',p=>p[0]===6));return[...L,...W]};
 const pct=l=>Math.round(l.ids.reduce((s,i)=>s+Math.min(3,box(i)),0)/l.ids.length/3*100);
 const daily=()=>{const all=lessons().flatMap(l=>l.q()).filter(q=>q.t!=='pair'),seen=new Set;return[...mix(all).sort((a,b)=>box(a.id)-box(b.id)).filter(q=>!seen.has(q.id)&&seen.add(q.id)).slice(0,30)].sort(()=>Math.random()-.5).slice(0,9).concat(pairQ(pick(UNITS.filter(u=>u.w),1)[0]))};
 /* séance */
@@ -114,7 +114,7 @@ const exam=()=>{const k=S.kyu,G=[...E5.map((g,i)=>[(i?'Propre au 5e kyu : ':'Pro
 let cnt=0;const NB=['いち','に','さん','し','ご','ろく','しち','はち','く','じゅう'];
 const stopC=()=>{if(cnt){cnt=0;pl.onended=null;pl.pause();clearTimeout(stopC.t);const b=$('cnt');if(b)b.textContent='Compter en rythme'}};
 const count=()=>{if(cnt)return stopC();cnt=1;let i=0;const go=()=>{if(!cnt)return;if(i>=NB.length)return stopC();$('cnt').textContent='Arrêter : '+(['ichi','ni','san','shi','go','roku','shichi','hachi','ku','jū'][i]);pl.onended=()=>{stopC.t=setTimeout(go,350)};say(NB[i++])};go()};
-const cours=()=>{stopC();$('cl').innerHTML=COURS.map((p,i)=>`<h3 class="ch"><b lang="ja" aria-hidden="true">${p.k}</b><span>${i+1}. ${esc(p.n)}${p.q?' <small>à confirmer</small>':''}</span></h3>`+p.e.map(e=>`<div class="ce"><h4>${esc(e[0])}</h4><p>${esc(e[1])}</p>${e[2].map(w=>`<div class="voc">${AUDIO[w[1]]?SAY(w[1],w[0]):'<span></span>'}<span><b>${esc(w[0])}</b><br><span class="s" lang="ja">${w[1]}</span></span><span>${esc(w[2])}</span></div>`).join('')}${e[3]?`<p class="warn"><b>À vérifier :</b> ${esc(e[3])}</p>`:''}</div>`).join('')+(p.c?'<button class="b" id="cnt">Compter en rythme</button>':'')).join('');$('cnt').onclick=count};
+const cours=()=>{stopC();$('cl').innerHTML=COURS.map((p,i)=>`<h3 class="ch"><b lang="ja" aria-hidden="true">${p.k}</b><span>${i+1}. ${esc(p.n)}${p.q?' <small>à confirmer</small>':''}</span></h3>`+p.e.map(e=>`<div class="ce"><h4>${esc(e[0])}</h4><p>${esc(e[1])}</p>${e[2].map(w=>`<div class="voc">${AUDIO[w[1]]?SAY(w[1],w[0]):'<span></span>'}<span><b>${esc(w[0])}</b><br><span class="s" lang="ja">${w[1]}</span></span><span>${esc(w[2])}</span></div>`).join('')}${e[3]?`<p class="warn"><b>À vérifier :</b> ${esc(e[3])}</p>`:''}</div>`).join('')+(p.c?'<button class="b" id="cnt">Compter en rythme</button>':'')).join('')+`<h3 class="ch"><b aria-hidden="true">?</b><span>À montrer au professeur</span></h3><p>Ces points ne sont pas encore validés. Les formules japonaises incertaines ne sont pas posées dans le quiz.</p><ul class="cv">${COURS.flatMap(p=>p.e).filter(e=>e[3]).map(e=>`<li><b>${esc(e[0])} :</b> ${esc(e[3])}</li>`).join('')}</ul>`;$('cnt').onclick=count};
 const V={reviser:home,cours,techniques:tech,mots:voc,examen:exam};
 const route=()=>{stopC();const h=location.hash.slice(1),v=V[h]?h:'reviser';for(const k in V)$('v-'+k).hidden=k!==v;document.querySelector('header').hidden=v!=='reviser';for(const a of document.querySelectorAll('nav a'))a.hash==='#'+(v==='cours'?'reviser':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');V[v]();scrollTo(0,0)};
 $('go').onclick=()=>start(daily());$('cgo').onclick=()=>{stopC();start(lessons().find(l=>l.id==='cours').q())};$('quit').onclick=close;$('tq').oninput=tech;$('vq').oninput=voc;

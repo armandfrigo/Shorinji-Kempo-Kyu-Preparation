@@ -95,6 +95,8 @@ const COURS=[
 {n:'Le travail du jour',k:'技',e:[
  ['L’objectif du professeur','Chaque cours a son thème : apprendre certaines techniques ou en réviser d’autres.',[['waza','わざ','technique'],['hajime','はじめ','commencez'],['yame','やめ','arrêtez']],''],
  ['Par groupes de niveau','Selon les présents, le professeur sépare les groupes, par exemple ceintures noires, vertes et blanches. Chacun travaille son programme. On salue son partenaire avant et après.',[['onegaishimasu','おねがいします','avant l’exercice'],['arigatō gozaimashita','ありがとうございました','après l’exercice']],'']]},
+{n:'Le randori, plus rarement',k:'乱',e:[
+ ['L’échange libre','Les attaques sont plus ou moins libres, et on répond avec les techniques déjà apprises. Le but n’est pas de gagner : on cherche à utiliser les parades, les attaques et les déplacements du Shorinji Kempo. C’est difficile au début, et ça devient intéressant avec l’expérience.',[['randori','らんどり','échange libre']],'']]},
 {n:'La fermeture',k:'終',e:[
  ['Shūgō, une dernière fois','Quelqu’un crie de nouveau l’ordre. On reprend sa place, en lignes et en colonnes.',[['shūgō','しゅうごう','rassemblement']],''],
  ['Les saluts de fin','Le professeur clôt l’entraînement, on se salue et on remercie. Comme au début, on attend l’ordre pour baisser les mains.',[['renshū o owarimasu','れんしゅうをおわります','nous terminons l’entraînement'],['arigatō gozaimashita','ありがとうございました','merci beaucoup'],['naore','なおれ','revenez en position']],'Ces formules viennent d’autres clubs. Demande au professeur si ce sont bien les vôtres.']]}];
@@ -103,6 +105,7 @@ const CO={
  'le chinkon gyō':[['Ouverture et saluts','Réciter la première partie du texte','S’asseoir en silence, yeux fermés','Se relever au signal','Lire ensemble la fin du texte','Commencer l’échauffement'],'Il n’a pas lieu à tous les cours.'],
  'un cours complet':[['Ouverture et saluts','Échauffement','Kihon, tous ensemble au compte','Enchaînements, comme Tenchi ken','Travail du jour, par groupes de niveau','Shūgō et saluts de fin'],'Le corps chauffe d’abord, et on va du plus simple au plus précis.'],
  'jō chū ni ren zuki':[['Se mettre en kaisoku chūdan gamae','Jun zuki au niveau jōdan','Gyaku zuki au niveau chūdan','Revenir en kaisoku chūdan gamae'],'Jō puis chū : haut, puis milieu.']};
+// Un '?' en dernier : pas encore validé par le professeur, donc jamais posé dans le quiz.
 const CQ=[
  ['Que veut dire « dai-ikkei » dans Tenchi ken dai-ikkei ?','Première forme de la série',['Forme à une seule main','Forme réservée aux ceintures noires','Forme du premier kyu'],'Dai-ichi-kei se contracte en dai-ikkei. La suivante est dai-nikei.'],
  ['Comment deux pratiquants font-ils Tenchi ken ensemble ?','En décalé : l’attaque de l’un répond à la parade de l’autre',['En miroir, avec le même geste au même moment','Chacun son tour, l’autre regarde'],'Comme un chant en canon.'],
@@ -110,8 +113,8 @@ const CQ=[
  ['Qui crie « shūgō » ?','Le plus haut gradé, devant à droite',['Le professeur, face au groupe','Le dernier arrivé','Tout le monde ensemble'],'Il se place le premier, les autres se rangent par rapport à lui.'],
  ['À quel moment peut-on baisser les mains ?','Quand l’ancien dit « naore »',['Quand le professeur baisse les siennes','Dès que le salut est fini','Quand le professeur se retourne'],'On ne suit pas les mains du professeur, on attend l’ordre.'],
  ['Que désigne « shōmen » ?','L’avant du dojo, côté banderole',['Le salut entre pratiquants','La ligne des débutants','La fin de l’entraînement'],'Shōmen ni rei : saluez vers l’avant.'],
- ['Que veut dire « renshū o hajimemasu » ?','Nous commençons l’entraînement',['Nous terminons l’entraînement','Saluez l’avant du dojo','Alignez-vous'],'Tu y reconnais « hajime » : commencez.'],
- ['Que veut dire « renshū o owarimasu » ?','Nous terminons l’entraînement',['Nous commençons l’entraînement','Changez de partenaire','Revenez en position'],'Hajimemasu ouvre, owarimasu ferme.'],
+ ['Que veut dire « renshū o hajimemasu » ?','Nous commençons l’entraînement',['Nous terminons l’entraînement','Saluez l’avant du dojo','Alignez-vous'],'Tu y reconnais « hajime » : commencez.','?'],
+ ['Que veut dire « renshū o owarimasu » ?','Nous terminons l’entraînement',['Nous commençons l’entraînement','Changez de partenaire','Revenez en position'],'Hajimemasu ouvre, owarimasu ferme.','?'],
  ['Que veut dire « ni ren » ?','Deux coups enchaînés',['Deux fois le même exercice','Un coup des deux mains','Deux partenaires'],'Ni veut dire deux, ren veut dire enchaîner.'],
  ['Dans jō chū ni ren zuki, où vise le premier coup ?','Au niveau jōdan',['Au niveau chūdan','Au niveau gedan'],'Jō puis chū : haut, puis milieu.'],
  ['Dans jō chū ni ren zuki, quel est le second coup ?','Gyaku zuki, le bras arrière',['Jun zuki, le bras avant','Gyaku geri, la jambe arrière'],'Le premier est jun zuki, le second gyaku zuki.']];
