@@ -83,7 +83,7 @@ const COURS=[
  ['Shūgō !','Le plus haut gradé se place tout devant, à droite. Il plie le bras droit, tend le bras gauche et crie l’ordre. Tout le monde vient se ranger en lignes et en colonnes, face au professeur.',[['shūgō','しゅうごう','rassemblement'],['seiretsu','せいれつ','alignez-vous']],'Dans certains clubs, le professeur dit d’abord « seiretsu », puis l’ancien répond « shūgō ».'],
  ['On attend en kesshu','Talons joints, mains réunies devant soi, regard droit. On ne bouge plus.',[['kesshu','けっしゅ','position d’attente']],''],
  ['Le professeur ouvre le cours','C’est sa première phrase. Elle veut dire « nous commençons l’entraînement ».',[['renshū o hajimemasu','れんしゅうをはじめます','nous commençons l’entraînement']],'La formule varie d’un club à l’autre. Écoute si tu reconnais « hajimemasu » à la fin.'],
- ['Salut vers shōmen','Le professeur se tourne vers la banderole. Tout le monde salue avec lui, mains jointes.',[['shōmen ni rei','しょうめんにれい','saluez l’avant'],['gasshō','がっしょう','salut mains jointes']],'Ce que tout le monde dit à ce moment-là reste à demander au professeur.'],
+ ['Salut vers shōmen','Le professeur se tourne vers la banderole. Tout le monde salue avec lui, mains jointes.',[['shōmen ni rei','しょうめんにれい','saluez l’avant'],['gasshō','がっしょう','salut mains jointes']],'Ce que tout le monde dit à ce moment-là reste à demander, et aussi qui annonce le salut : le professeur ou l’ancien.'],
  ['Salut entre nous','Le professeur se retourne. On se regarde, on joint de nouveau les mains, et on demande à apprendre ensemble.',[['rei','れい','le salut'],['onegaishimasu','おねがいします','s’il vous plaît']],''],
  ['Naore : les mains descendent','C’est l’ancien, celui qui a crié shūgō, qui libère le groupe. On garde les mains jointes jusqu’à son ordre, même si le professeur a déjà baissé les siennes.',[['naore','なおれ','revenez en position']],'']]},
 {n:'La méditation, certains jours',k:'禅',e:[
@@ -148,3 +148,48 @@ const YTC=[["7nHATzKxZ2c", "Toutes les techniques du 6e kyu à la suite"], ["e1R
 Object.assign(VIDS,{"ryusui geri (ushiro)": [["3RYXT-dHpzc", "Ushiro puis mae, Fikar Kenshi"], ["NoBaJLzcNCg", "Giwakempo Esp"]], "uchi uke zuki (ura)": [["2l1TeclYSQ4", "Ura, South Wimbledon"], ["iqMjJ3iOy_M", "Puis ude juji, Fikar Kenshi"]], "tenshin geri": [["CkgKsVt_pp8", "South Wimbledon"], ["W1zoXSP1G5o", "Fikar Kenshi"]], "uwa uke zuki (omote)": [["8lap2D-64ww", "Omote et ura, Fikar Kenshi"], ["nMPA7ph_iWs", "Omote, puis ren hanko, South Wimbledon"], ["IjrV1OhSi-8", "Principe de base, Enji Kenshi"]], "kote nuki": [["0TN1SE-0FE4", "South Wimbledon"], ["BX4iCavLBlI", "Dégagement du poignet, South Wimbledon"], ["7S4iLXKTZ3M", "Puis tenshin geri, Fikar Kenshi"]], "ude juji gatame": [["fQQGDtVCweM", "South Wimbledon"], ["F0VD6jDpovU", "Njiti Mlawa"], ["XzANVABTTjA", "Puis ura gasshō gatame"]]});
 // Autres grades, chaîne Fikar Kenshi : liens prêts, pas encore affichés.
 const YTG={4:['SPWlfHLZdPM','o-Ga7lXy-NU'],3:['cB2SblZ-6K0','tJiLddNerVI','s3IgXP3lPu4'],2:['f2i9szBmRaU','dllMqSXPnN0','pHbXmKPgM1Y','Ahi5U_CtXx0'],1:['NJDE1qgPZTU','xlMnvs8PERg','u5y5SFH2vEs']};
+/* Décomposition des techniques, d'après le programme WSKO 2022. null : le programme ne le dit pas, donc la question n'est pas posée.
+   [garde de l'attaquant, garde du défenseur, placement, attaque, bras de l'attaque, hauteur visée par l'attaque, défense, riposte, membre de la riposte, hauteur visée par la riposte] */
+const FK=['ga','gd','pl','at','ab','ah','de','ri','rm','rh'];
+const FX=Object.fromEntries(Object.entries({
+'ryusui geri (ushiro)':['chūdan gamae','ichiji gamae','les deux','gyaku zuki','arrière','jōdan','ryūsui uke','coup de pied',null,'chūdan'],
+'uchi uke zuki (ura)':['chūdan gamae','ichiji gamae','tai gamae','gyaku zuki','arrière','jōdan','uchi uke','gyaku zuki','arrière','chūdan'],
+'tenshin geri':['chūdan gamae','ichiji gamae','les deux','coup de poing direct',null,'jōdan','yoko tenshin','keri age',null,'chūdan'],
+'uwa uke zuki (omote)':['chūdan gamae','ichiji gamae','tai gamae','shutō uchi',null,null,'uwa uke','coup de poing',null,'chūdan'],
+'uwa uke zuki (ura)':['chūdan gamae','ichiji gamae','tai gamae','shutō uchi',null,null,'uwa uke','coup de poing',null,'chūdan'],
+'kote nuki':['chūdan gamae','chūdan gamae','les deux','saisie du poignet',null,null,'kagite shuhō',null,null,'chūdan'],
+'ude juji gatame':['chūdan gamae','chūdan gamae','tai gamae',null,null,null,null,null,null,null],
+'ryusui geri (mae)':['chūdan gamae','ichiji gamae','tai gamae','gyaku zuki','arrière','jōdan','ryūsui uke','coup de pied',null,'chūdan'],
+'uwa uke geri (omote)':['chūdan gamae','ichiji gamae','tai gamae','shutō uchi',null,null,'uwa uke','keri komi',null,null],
+'uwa uke geri (ura)':['chūdan gamae','ichiji gamae','tai gamae','shutō uchi',null,null,'uwa uke','coup de pied',null,'chūdan'],
+'shita uke geri':['ichiji gamae','hassō gamae','tai gamae','gyaku zuki','arrière','chūdan','shita uke','gyaku geri','arrière',null],
+'shita uke jun geri':['ichiji gamae','hassō gamae','tai gamae','jun zuki','avant','chūdan','shita uke','jun geri','avant',null],
+'katate yori nuki':['chūdan gamae','chūdan gamae','hiraki gamae','saisie du poignet',null,null,'kagite shuhō','kumade zuki',null,null],
+'maki nuki (katate)':['chūdan gamae','chūdan gamae','hiraki gamae','saisie du poignet',null,null,'kagite shuhō',null,null,'chūdan'],
+'gyaku gote':['chūdan gamae','chūdan gamae','les deux','saisie du poignet',null,null,'kagite shuhō',null,null,null]
+}).map(([n,v])=>[n,Object.fromEntries(FK.map((k,i)=>[k,v[i]]))]));
+/* clé : [question, étiquette, préfixe de l'étiquette, réponses possibles] */
+const FQ={gd:['Quelle garde prend le défenseur ?','Garde du défenseur',['chūdan gamae','ichiji gamae','hassō gamae']],ga:['Quelle garde prend l’attaquant ?','Garde de l’attaquant',['chūdan gamae','ichiji gamae','hassō gamae']],pl:['Comment les gardes sont-elles placées ?','Placement',['tai gamae','hiraki gamae','les deux']],at:['Quelle est l’attaque ?','Attaque',['gyaku zuki','jun zuki','shutō uchi','saisie du poignet','coup de poing direct']],ab:['L’attaque vient de quel bras ?','Bras de l’attaque',['avant','arrière']],ah:['Quelle hauteur l’attaque vise-t-elle ?','Hauteur attaquée',['jōdan','chūdan','gedan']],de:['Quelle est la défense ?','Défense',['uwa uke','uchi uke','shita uke','ryūsui uke','yoko tenshin','kagite shuhō']],ri:['Quelle est la riposte ?','Riposte',['gyaku zuki','gyaku geri','jun geri','keri komi','keri age','kumade zuki','coup de poing','coup de pied']],rm:['La riposte vient de quel côté ?','Membre de la riposte',['avant','arrière']],rh:['Quelle hauteur vises-tu chez l’adversaire ?','Hauteur visée',['jōdan','chūdan','gedan']]};
+const FG={'tai gamae':'tai gamae, même garde','hiraki gamae':'hiraki gamae, gardes inverses','les deux':'tai gamae ou hiraki gamae','jōdan':'jōdan, tête et cou','chūdan':'chūdan, du cou à la ceinture','gedan':'gedan, sous la ceinture'};
+/* Répétition guidée. qui : prof, anc (la plus haute ceinture), tous, geste. [qui, situation, mot, kana, sens, à vérifier] */
+const REP=[
+['geste','Le cours commence. Le professeur a déplié la banderole.','','','','','Place-toi tout devant, à droite. Plie le bras droit, tends le bras gauche.'],
+['anc','Il faut rassembler tout le monde. L’ordre est crié.','shūgō','しゅうごう','rassemblement'],
+['geste','Range-toi en ligne et en colonne, face au professeur. Prends kesshu : talons joints, mains réunies devant toi.'],
+['prof','Le professeur ouvre le cours.','renshū o hajimemasu','れんしゅうをはじめます','nous commençons l’entraînement',1],
+['prof','Tout le monde se tourne vers la banderole.','shōmen ni rei','しょうめんにれい','saluez l’avant',1],
+['geste','Joins les mains en gasshō et salue vers la banderole.'],
+['anc','Le professeur s’est retourné. Il faut lancer le salut entre vous.','rei','れい','saluez',1],
+['tous','Mains jointes, tu demandes à apprendre.','onegaishimasu','おねがいします','s’il vous plaît'],
+['anc','Il faut permettre à tous de baisser les mains.','naore','なおれ','revenez en position'],
+['geste','L’échauffement, le kihon et les enchaînements passent. Te voici face à un partenaire, mains jointes.'],
+['tous','Avant l’exercice, tu salues ton partenaire.','onegaishimasu','おねがいします','s’il vous plaît'],
+['prof','Le professeur lance l’exercice.','hajime','はじめ','commencez'],
+['prof','Le professeur arrête l’exercice.','yame','やめ','arrêtez'],
+['tous','L’exercice est fini, tu remercies ton partenaire.','arigatō gozaimashita','ありがとうございました','merci beaucoup'],
+['anc','Fin du cours. Il faut de nouveau rassembler tout le monde.','shūgō','しゅうごう','rassemblement'],
+['prof','Le professeur ferme le cours.','renshū o owarimasu','れんしゅうをおわります','nous terminons l’entraînement',1],
+['prof','Tout le monde salue la banderole.','shōmen ni rei','しょうめんにれい','saluez l’avant',1],
+['anc','Il faut lancer le dernier salut entre vous.','rei','れい','saluez',1],
+['tous','Mains jointes, tu remercies pour le cours.','arigatō gozaimashita','ありがとうございました','merci beaucoup',1],
+['anc','Il faut permettre à tous de baisser les mains.','naore','なおれ','revenez en position']];
