@@ -144,7 +144,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)
 $('vq2').onclick=vclose;$('v0').onclick=()=>vset(0);$('v1').onclick=()=>vset(1);$('vx').onclick=()=>{delete S.cut[vkey(vc.n,vc.id)];save();$('vm').textContent='Repères effacés.';vshow()};
 $('vl2').onclick=()=>{vlp=!vlp;$('vl2').setAttribute('aria-pressed',vlp)};$('vre').onclick=()=>{if(vp?.seekTo){vp.seekTo(cutOf(vc.n,vc.id)[0],true);vp.playVideo()}};
 for(const b of $('vsp').children)b.onclick=()=>{vp?.setPlaybackRate?.(+b.dataset.r);for(const c of $('vsp').children)c.setAttribute('aria-pressed',c===b)};
-$('vcp').onclick=()=>{const t=Object.entries(S.cut).map(([k,c])=>k.replace('|',' | ')+' | '+c[0]+' | '+(c[1]||'fin')).join('\n'),o=$('vout');o.value=t;o.hidden=false;const ok=()=>$('vm').textContent='Repères copiés. Colle-les dans notre conversation.',no=()=>{o.focus();o.select();$('vm').textContent='Sélectionne le texte ci-dessous et copie-le.'};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,no):no()};
+$('vcp').onclick=()=>{const t=Object.entries(S.cut).map(([k,c])=>k.replace('|',' | ')+' | '+c[0]+' | '+(c[1]||'fin')).join('\n'),o=$('vout');o.value=t;o.hidden=false;const ok=()=>$('vm').textContent='Repères copiés. Tu peux les coller dans un message.',no=()=>{o.focus();o.select();$('vm').textContent='Sélectionne le texte ci-dessous et copie-le.'};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,no):no()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('vp').hidden)vclose()});
 addEventListener('hashchange',()=>{if(!$('vp').hidden)vclose();route()});route();
 }
