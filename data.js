@@ -129,8 +129,9 @@ const CQ=[
  ['Que veut dire « ni ren » ?','Deux coups enchaînés',['Deux fois le même exercice','Un coup des deux mains','Deux partenaires'],'Ni veut dire deux, ren veut dire enchaîner.'],
  ['Dans jō chū ni ren zuki, où vise le premier coup ?','Au niveau jōdan',['Au niveau chūdan','Au niveau gedan'],'Jō puis chū : haut, puis milieu.'],
  ['Dans jō chū ni ren zuki, quel est le second coup ?','Gyaku zuki, le bras arrière',['Jun zuki, le bras avant','Gyaku geri, la jambe arrière'],'Le premier est jun zuki, le second gyaku zuki.']];
-/* Vidéos YouTube publiques, issues des trois playlists. Titres vérifiés, contenu non visionné. */
-const YT={"tenchi ken 1 (à deux)":[["6Gw8VyIZ62I", "À deux, au début de la vidéo, Fikar Kenshi"]],
+/* Vidéos YouTube publiques, issues des trois playlists. Titres vérifiés, contenu non visionné.
+   [identifiant, libellé, début, fin] : début et fin en secondes, facultatifs. La même vidéo peut avoir d'autres repères dans une autre fiche. */
+const VIDS={"tenchi ken 1 (à deux)":[["6Gw8VyIZ62I", "À deux, au début de la vidéo, Fikar Kenshi"]],
 "ryu’o ken 1 (à deux)":[["6Gw8VyIZ62I", "À deux, après Tenchi ken, Fikar Kenshi"], ["ZnRj20I7_Lg", "À deux, Masjum"]],
 "ryusui geri (mae)":[["3RYXT-dHpzc", "Ushiro puis mae, Fikar Kenshi"]],
 "uwa uke zuki (ura)":[["76p5P6dqakE", "Ura, South Wimbledon"], ["8lap2D-64ww", "Omote et ura, Fikar Kenshi"]],
@@ -141,9 +142,9 @@ const YT={"tenchi ken 1 (à deux)":[["6Gw8VyIZ62I", "À deux, au début de la vi
 "katate yori nuki":[["I2THWCPLZ3Y", "South Wimbledon"], ["kRudEh-dSak", "ShibuChoAdrian"]],
 "maki nuki (katate)":[["pCca-wJyctg", "Puis gyaku gote, Fikar Kenshi"], ["2QOi4Vy_RxQ", "Giwakempo Europa"]],
 "gyaku gote":[["II_Pw2DeD_8", "South Wimbledon"], ["b80KiPg1Yzo", "Sous-titres anglais, Hanamigawa"], ["FTPf63PY-GU", "Avec mae yubi gatame, ShibuChoAdrian"]]};
-Object.assign(YT,{"tenchi ken 1 (solo)":[["JOY1pl2VhB4","East London"],["MxyYLlruJbo","Masjum"],["53OkziEHJ1Q","Les six formes, Fikar Kenshi"]],"ryu’o ken 1 (solo)":[["zPd0oVFqmgY","East London"],["DPnMnRKe8bM","Masjum"]]});
+Object.assign(VIDS,{"tenchi ken 1 (solo)":[["JOY1pl2VhB4","East London"],["MxyYLlruJbo","Masjum"],["53OkziEHJ1Q","Les six formes, Fikar Kenshi"]],"ryu’o ken 1 (solo)":[["zPd0oVFqmgY","East London"],["DPnMnRKe8bM","Masjum"]]});
 const YTC=[["7nHATzKxZ2c", "Toutes les techniques du 6e kyu à la suite"], ["e1R8jQYU2Qc", "Toutes les techniques du 5e kyu à la suite"], ["6UiMmii-KiU", "Déplacements : umpo hō"], ["G05z6_3d4nA", "Kani ashi"], ["Dwto4HyC09o", "Ni ren zuki"], ["_onOJLNjlLM", "Kihon : ni ren zuki et ren uke"], ["xul6bQe_Jr8", "Jun zuki au niveau jōdan"], ["PPRCTXGnJE8", "Me uchi"], ["JGit96k3P-c", "Tai sabaki, chutes et roulade de côté"], ["o8xWJ9PkBUk", "Nouer sa ceinture"]];
 /* 6e kyu */
-Object.assign(YT,{"ryusui geri (ushiro)": [["3RYXT-dHpzc", "Ushiro puis mae, Fikar Kenshi"], ["NoBaJLzcNCg", "Giwakempo Esp"]], "uchi uke zuki (ura)": [["2l1TeclYSQ4", "Ura, South Wimbledon"], ["iqMjJ3iOy_M", "Puis ude juji, Fikar Kenshi"]], "tenshin geri": [["CkgKsVt_pp8", "South Wimbledon"], ["W1zoXSP1G5o", "Fikar Kenshi"]], "uwa uke zuki (omote)": [["8lap2D-64ww", "Omote et ura, Fikar Kenshi"], ["nMPA7ph_iWs", "Omote, puis ren hanko, South Wimbledon"], ["IjrV1OhSi-8", "Principe de base, Enji Kenshi"]], "kote nuki": [["0TN1SE-0FE4", "South Wimbledon"], ["BX4iCavLBlI", "Dégagement du poignet, South Wimbledon"], ["7S4iLXKTZ3M", "Puis tenshin geri, Fikar Kenshi"]], "ude juji gatame": [["fQQGDtVCweM", "South Wimbledon"], ["F0VD6jDpovU", "Njiti Mlawa"], ["XzANVABTTjA", "Puis ura gasshō gatame"]]});
+Object.assign(VIDS,{"ryusui geri (ushiro)": [["3RYXT-dHpzc", "Ushiro puis mae, Fikar Kenshi"], ["NoBaJLzcNCg", "Giwakempo Esp"]], "uchi uke zuki (ura)": [["2l1TeclYSQ4", "Ura, South Wimbledon"], ["iqMjJ3iOy_M", "Puis ude juji, Fikar Kenshi"]], "tenshin geri": [["CkgKsVt_pp8", "South Wimbledon"], ["W1zoXSP1G5o", "Fikar Kenshi"]], "uwa uke zuki (omote)": [["8lap2D-64ww", "Omote et ura, Fikar Kenshi"], ["nMPA7ph_iWs", "Omote, puis ren hanko, South Wimbledon"], ["IjrV1OhSi-8", "Principe de base, Enji Kenshi"]], "kote nuki": [["0TN1SE-0FE4", "South Wimbledon"], ["BX4iCavLBlI", "Dégagement du poignet, South Wimbledon"], ["7S4iLXKTZ3M", "Puis tenshin geri, Fikar Kenshi"]], "ude juji gatame": [["fQQGDtVCweM", "South Wimbledon"], ["F0VD6jDpovU", "Njiti Mlawa"], ["XzANVABTTjA", "Puis ura gasshō gatame"]]});
 // Autres grades, chaîne Fikar Kenshi : liens prêts, pas encore affichés.
 const YTG={4:['SPWlfHLZdPM','o-Ga7lXy-NU'],3:['cB2SblZ-6K0','tJiLddNerVI','s3IgXP3lPu4'],2:['f2i9szBmRaU','dllMqSXPnN0','pHbXmKPgM1Y','Ahi5U_CtXx0'],1:['NJDE1qgPZTU','xlMnvs8PERg','u5y5SFH2vEs']};
