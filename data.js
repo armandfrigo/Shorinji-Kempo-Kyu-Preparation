@@ -118,3 +118,16 @@ const CQ=[
  ['Que veut dire « ni ren » ?','Deux coups enchaînés',['Deux fois le même exercice','Un coup des deux mains','Deux partenaires'],'Ni veut dire deux, ren veut dire enchaîner.'],
  ['Dans jō chū ni ren zuki, où vise le premier coup ?','Au niveau jōdan',['Au niveau chūdan','Au niveau gedan'],'Jō puis chū : haut, puis milieu.'],
  ['Dans jō chū ni ren zuki, quel est le second coup ?','Gyaku zuki, le bras arrière',['Jun zuki, le bras avant','Gyaku geri, la jambe arrière'],'Le premier est jun zuki, le second gyaku zuki.']];
+/* Vidéos YouTube publiques, issues des trois playlists. Titres vérifiés, contenu non visionné. */
+const YT={"tenchi ken 1 (à deux)":[["JOY1pl2VhB4", "En solo, East London"], ["MxyYLlruJbo", "En solo ou à deux, Masjum"]],
+"ryu’o ken 1 (à deux)":[["ZnRj20I7_Lg", "À deux, Masjum"], ["zPd0oVFqmgY", "En solo, East London"]],
+"ryusui geri (mae)":[["3RYXT-dHpzc", "Ushiro puis mae, Fikar Kenshi"]],
+"uwa uke zuki (ura)":[["76p5P6dqakE", "Ura, South Wimbledon"], ["8lap2D-64ww", "Omote et ura, Fikar Kenshi"]],
+"uwa uke geri (omote)":[["8KcbUWAwf9M", "Omote et ura, South Wimbledon"]],
+"uwa uke geri (ura)":[["qxPgMv-E-JE", "Ura, puis katate yori nuki, Fikar Kenshi"], ["8KcbUWAwf9M", "Omote et ura, South Wimbledon"]],
+"shita uke geri":[["Ep70IkLBL98", "Avec shita uke jun geri, Fikar Kenshi"]],
+"shita uke jun geri":[["Ep70IkLBL98", "Avec shita uke geri, Fikar Kenshi"]],
+"katate yori nuki":[["I2THWCPLZ3Y", "South Wimbledon"], ["kRudEh-dSak", "ShibuChoAdrian"]],
+"maki nuki (katate)":[["2QOi4Vy_RxQ", "Giwakempo Europa"]],
+"gyaku gote":[["II_Pw2DeD_8", "South Wimbledon"], ["b80KiPg1Yzo", "Sous-titres anglais, Hanamigawa"], ["FTPf63PY-GU", "Avec mae yubi gatame, ShibuChoAdrian"]]};
+const YTC=[["e1R8jQYU2Qc", "Toutes les techniques du 5e kyu à la suite"], ["6UiMmii-KiU", "Déplacements : umpo hō"], ["G05z6_3d4nA", "Kani ashi"], ["Dwto4HyC09o", "Ni ren zuki"], ["_onOJLNjlLM", "Kihon : ni ren zuki et ren uke"], ["xul6bQe_Jr8", "Jun zuki au niveau jōdan"], ["PPRCTXGnJE8", "Me uchi"], ["JGit96k3P-c", "Tai sabaki, chutes et roulade de côté"], ["o8xWJ9PkBUk", "Nouer sa ceinture"]];
