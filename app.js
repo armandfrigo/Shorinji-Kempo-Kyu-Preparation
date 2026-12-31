@@ -40,6 +40,8 @@ const techQ=t=>{const near=T.filter(x=>JU.includes(x.f)===JU.includes(t.f)),qs=[
 const ordQ=n=>({t:'ord',id:'o:'+n,a:'Remets les étapes dans l’ordre',q:cap(n),steps:D[n].s.map(x=>x[0]),why:D[n].t});
 const kgQ=n=>{const c=D[n].s.filter(x=>x[1]!=='?');if(!c.length)return null;const s=pick(c,1)[0],m={A:'Sur le pied avant',R:'Sur le pied arrière'};return mc('w:'+n,cap(n)+' : où est le poids ?',s[0],m[s[1]],[m[s[1]==='A'?'R':'A']],{why:D[n].t,small:1})};
 const phQ=p=>mc('p:'+p[1],'Philosophie',p[1],p[2],p[3],{why:p[4],small:1});
+const coQ=n=>({t:'ord',id:'c:'+n,a:'Remets les étapes dans l’ordre',q:cap(n),steps:CO[n][0],why:CO[n][1]});
+const cqQ=c=>mc('c:'+c[0],'Le cours type',c[0],c[1],c[2],{why:c[3],small:1});
 /* leçons */
 const box=i=>S.box[i]||0;
 const lessons=()=>{const k=S.kyu,ts=T.filter(t=>inK(t,k)),L=[];
@@ -47,13 +49,13 @@ const lessons=()=>{const k=S.kyu,ts=T.filter(t=>inK(t,k)),L=[];
  if(k===5){const ns=Object.keys(D);L.push({id:'ordre',n:'Les étapes dans l’ordre',k:'順',ids:ns.map(n=>'o:'+n),q:()=>mix(ns).slice(0,6).map(ordQ)});const wn=ns.filter(n=>kgQ(n));L.push({id:'poids',n:'Où mettre son poids',k:'重',ids:wn.map(n=>'w:'+n),q:()=>mix(wn).map(kgQ)})}
  const phl=(id,n,g,f)=>{const q=P.filter(f);return{id,n,k:'心',g,ids:q.map(p=>'p:'+p[1]),q:()=>mix(q).map(phQ)}};L.push(phl('philo','Philosophie du '+nm(k),'k',p=>p[0]===k));for(const l of L)l.g='k';
  const W=UNITS.map(u=>u.gen?{...u,ids:['grands'],q:()=>Array.from({length:10},numQ)}:{...u,ids:u.w.map(w=>w[0]),q:()=>[...mix(u.w).sort((a,b)=>box(a[0])-box(b[0])).slice(0,8).map(w=>wordQ(u,w)),pairQ(u)]});
- for(const w of W)w.g='c';W.push(phl('philo0','Origine et esprit','c',p=>p[0]===6));return[...L,...W]};
+ W.unshift({id:'cours',n:'Le cours type',k:'場',ids:[...Object.keys(CO),...CQ.map(c=>c[0])].map(x=>'c:'+x),q:()=>mix([...Object.keys(CO).map(coQ),...pick(CQ,7).map(cqQ)])});for(const w of W)w.g='c';W.push(phl('philo0','Origine et esprit','c',p=>p[0]===6));return[...L,...W]};
 const pct=l=>Math.round(l.ids.reduce((s,i)=>s+Math.min(3,box(i)),0)/l.ids.length/3*100);
 const daily=()=>{const all=lessons().flatMap(l=>l.q()).filter(q=>q.t!=='pair'),seen=new Set;return[...mix(all).sort((a,b)=>box(a.id)-box(b.id)).filter(q=>!seen.has(q.id)&&seen.add(q.id)).slice(0,30)].sort(()=>Math.random()-.5).slice(0,9).concat(pairQ(pick(UNITS.filter(u=>u.w),1)[0]))};
 /* séance */
 let Q=[],tot=0,done=0,cur=null,miss=new Set,first=0;
 const start=qs=>{Q=qs.slice(0,10);tot=Q.length;done=0;first=0;miss=new Set;$('g').hidden=false;document.body.style.overflow='hidden';next()};
-const close=()=>{$('g').hidden=true;document.body.style.overflow='';pl.pause();home();$('go').focus()};
+const close=()=>{$('g').hidden=true;document.body.style.overflow='';pl.pause();home();(location.hash==='#cours'?$('cgo'):$('go')).focus()};
 const end=(ok,txt)=>{const id=cur.id;if(ok){if(!miss.has(cur)){S.box[id]=Math.min(5,box(id)+1);first++}done++}else{S.box[id]=Math.max(0,box(id)-1);if(!miss.has(cur)){miss.add(cur)}Q.push(cur)}save();$('pb').style.width=done/tot*100+'%';
  $('fb').innerHTML=`<p><b>${ok?'Juste.':'Pas encore.'}</b> ${esc(txt||'')}</p><button class="b" id="nx">Continuer</button>`;$('nx').onclick=next;$('nx').focus()};
 const next=()=>{cur=Q.shift();const o=$('qo');$('fb').innerHTML='';$('qs').innerHTML='';o.className='o';$('g').scrollTop=0;
@@ -108,9 +110,14 @@ const voc=()=>{const q=flat($('vq').value);$('vl').innerHTML=UNITS.filter(u=>u.w
 const exam=()=>{const k=S.kyu,G=[...E5.map((g,i)=>[(i?'Propre au 5e kyu : ':'Programme commun : ')+g[0][0].toLowerCase()+g[0].slice(1),g[1]]),['Propre au 5e kyu : hokei, hidari et migi',T.filter(t=>inK(t,k)).map(t=>cap(t.n))],['Propre au 5e kyu : philosophie à préparer',TH[k]]],all=G.flatMap(g=>g[1]),id=x=>k+':'+x,n=()=>all.filter(x=>S.ck[id(x)]).length;
  $('ex').innerHTML=`<p class="s">Conditions minimales : ${k>3?'16 jours de pratique sur au moins 2 mois':'24 jours de pratique sur au moins 3 mois'} depuis ${k==6?'l’inscription':'le grade précédent'}, et l’accord du professeur. Source : programme WSKO d’avril 2022.</p>`+G.map(g=>`<h3 style="margin-top:26px">${esc(g[0])}</h3><div>${g[1].map(x=>`<label class="ck"><input type="checkbox" data-c="${esc(id(x))}" ${S.ck[id(x)]?'checked':''}><span>${esc(x.replace('à gauche et à droite','hidari et migi'))}</span></label>`).join('')}</div>`).join('');
  const t=()=>$('en').textContent=`${nm(k)} : ${n()} point${n()>1?'s':''} prêt${n()>1?'s':''} sur ${all.length}`;t();for(const c of $('ex').querySelectorAll('input'))c.onchange=()=>{S.ck[c.dataset.c]=c.checked;save();t()}};
-const V={reviser:home,techniques:tech,mots:voc,examen:exam};
-const route=()=>{const h=location.hash.slice(1),v=V[h]?h:'reviser';for(const k in V)$('v-'+k).hidden=k!==v;document.querySelector('header').hidden=v!=='reviser';for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');V[v]();scrollTo(0,0)};
-$('go').onclick=()=>start(daily());$('quit').onclick=close;$('tq').oninput=tech;$('vq').oninput=voc;
+/* page « Le cours type » */
+let cnt=0;const NB=['いち','に','さん','し','ご','ろく','しち','はち','く','じゅう'];
+const stopC=()=>{if(cnt){cnt=0;pl.onended=null;pl.pause();clearTimeout(stopC.t);const b=$('cnt');if(b)b.textContent='Compter en rythme'}};
+const count=()=>{if(cnt)return stopC();cnt=1;let i=0;const go=()=>{if(!cnt)return;if(i>=NB.length)return stopC();$('cnt').textContent='Arrêter : '+(['ichi','ni','san','shi','go','roku','shichi','hachi','ku','jū'][i]);pl.onended=()=>{stopC.t=setTimeout(go,350)};say(NB[i++])};go()};
+const cours=()=>{stopC();$('cl').innerHTML=COURS.map((p,i)=>`<h3 class="ch"><b lang="ja" aria-hidden="true">${p.k}</b><span>${i+1}. ${esc(p.n)}${p.q?' <small>à confirmer</small>':''}</span></h3>`+p.e.map(e=>`<div class="ce"><h4>${esc(e[0])}</h4><p>${esc(e[1])}</p>${e[2].map(w=>`<div class="voc">${AUDIO[w[1]]?SAY(w[1],w[0]):'<span></span>'}<span><b>${esc(w[0])}</b><br><span class="s" lang="ja">${w[1]}</span></span><span>${esc(w[2])}</span></div>`).join('')}${e[3]?`<p class="warn"><b>À vérifier :</b> ${esc(e[3])}</p>`:''}</div>`).join('')+(p.c?'<button class="b" id="cnt">Compter en rythme</button>':'')).join('');$('cnt').onclick=count};
+const V={reviser:home,cours,techniques:tech,mots:voc,examen:exam};
+const route=()=>{stopC();const h=location.hash.slice(1),v=V[h]?h:'reviser';for(const k in V)$('v-'+k).hidden=k!==v;document.querySelector('header').hidden=v!=='reviser';for(const a of document.querySelectorAll('nav a'))a.hash==='#'+(v==='cours'?'reviser':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');V[v]();scrollTo(0,0)};
+$('go').onclick=()=>start(daily());$('cgo').onclick=()=>{stopC();start(lessons().find(l=>l.id==='cours').q())};$('quit').onclick=close;$('tq').oninput=tech;$('vq').oninput=voc;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('g').hidden)close()});
 addEventListener('hashchange',route);route();
 }
