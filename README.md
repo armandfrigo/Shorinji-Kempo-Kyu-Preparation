@@ -1,4 +1,4 @@
-# Révision Shorinji Kempo
+# Révision Shorinji Kempo, voix elevenlabs.io
 
 Application web pour préparer les examens de kyu : vocabulaire, techniques, philosophie et jeux. Projet personnel, non officiel.
 
@@ -12,4 +12,4 @@ La progression reste dans le navigateur de chaque utilisateur.
 
 Les fiches marquées « à valider » doivent être vérifiées avec un professeur. Le programme de référence est celui de la WSKO (avril 2022) ; ses textes ne sont pas reproduits.
 
-Voix de synthèse : HTS Voice « Mei », MMDAgent Project Team, Nagoya Institute of Technology, licence CC BY 3.0.
+Voix de synthèse : elevenlabs.io (offre gratuite, usage non commercial uniquement) pour les salutations, ordres, directions, nombres, gardes et techniques du 5e kyu. Pour le reste : HTS Voice « Mei », MMDAgent Project Team, Nagoya Institute of Technology, licence CC BY 3.0.
