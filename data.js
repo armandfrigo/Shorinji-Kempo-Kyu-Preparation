@@ -75,8 +75,10 @@ const COURS=[
  ['Salut vers shōmen','Le professeur se tourne vers la banderole. Tout le monde salue avec lui, mains jointes.',[['shōmen ni rei','しょうめんにれい','saluez l’avant'],['gasshō','がっしょう','salut mains jointes']],'Ce que tout le monde dit à ce moment-là reste à demander au professeur.'],
  ['Salut entre nous','Le professeur se retourne. On se regarde, on joint de nouveau les mains, et on demande à apprendre ensemble.',[['rei','れい','le salut'],['onegaishimasu','おねがいします','s’il vous plaît']],''],
  ['Naore : les mains descendent','C’est l’ancien, celui qui a crié shūgō, qui libère le groupe. On garde les mains jointes jusqu’à son ordre, même si le professeur a déjà baissé les siennes.',[['naore','なおれ','revenez en position']],'']]},
-{n:'La méditation, parfois',k:'禅',e:[
- ['Chinkon gyō','Ce n’est pas à tous les cours. On se calme, assis, on contrôle son souffle, et on récite un texte tous ensemble.',[['chinkon','ちんこん','méditation'],['chakuseki','ちゃくせき','asseyez-vous'],['chōsoku','ちょうそく','contrôle du souffle']],'Le texte récité dans ton club et le moment exact restent à ajouter. Certains clubs le font juste après l’ouverture, d’autres au milieu du cours.']]},
+{n:'La méditation, certains jours',k:'禅',e:[
+ ['Chinkon gyō : on récite','Quand il a lieu, c’est juste après l’ouverture. Une ceinture marron ou noire lit les principes du Shorinji Kempo, et tout le monde récite en chœur. Ce sont les idées de la leçon de philosophie, écrites presque comme un poème.',[['chinkon','ちんこん','méditation'],['seiku','せいく','premier texte'],['seigan','せいがん','les engagements'],['dōkun','どうくん','l’enseignement de la voie']],'Le texte récité dans ton club reste à ajouter, avec l’ordre des parties.'],
+ ['Le silence','Assis en tailleur, yeux fermés, dos bien droit. Un maître passe derrière avec un bâton et redresse le dos de ceux qui s’affaissent.',[['chakuseki','ちゃくせき','asseyez-vous'],['chōsoku','ちょうそく','contrôle du souffle']],''],
+ ['Le signal de fin','Quelqu’un crie un ordre. On se relève et on lit ensemble la fin du texte. L’échauffement vient ensuite.',[['kiritsu','きりつ','levez-vous'],['shinjō','しんじょう','le credo, récité debout']],'L’ordre crié est sans doute « kiritsu ». À écouter la prochaine fois.']]},
 {n:'L’échauffement',k:'体',e:[
  ['Le corps se réveille','Sauts avec bras et jambes écartés, puis souvent des pompes et des abdominaux.',[],''],
  ['Les articulations','On assouplit surtout les poignets et les coudes, pour préparer les tendons aux clés qui viennent ensuite.',[['kote','こて','poignet'],['hiji','ひじ','coude']],'']]},
@@ -91,6 +93,7 @@ const COURS=[
  ['On se range et on se salue','D’autres clubs terminent comme ils ont commencé : on se rassemble, le professeur clôt l’entraînement, on se salue et on remercie.',[['shūgō','しゅうごう','rassemblement'],['renshū o owarimasu','れんしゅうをおわります','nous terminons l’entraînement'],['arigatō gozaimashita','ありがとうございました','merci beaucoup'],['naore','なおれ','revenez en position']],'Cette partie n’a pas encore été décrite pour ton club.']]}];
 const CO={
  'l’ouverture du cours':[['L’ancien crie « shūgō »','On attend en lignes, en kesshu','Le professeur annonce que l’entraînement commence','Tout le monde salue vers shōmen','On se salue, face au professeur','L’ancien dit « naore », on baisse les mains'],'C’est l’ancien qui ouvre et qui ferme la cérémonie.'],
+ 'le chinkon gyō':[['Ouverture et saluts','Réciter la première partie du texte','S’asseoir en silence, yeux fermés','Se relever au signal','Lire ensemble la fin du texte','Commencer l’échauffement'],'Il n’a pas lieu à tous les cours.'],
  'un cours complet':[['Ouverture et saluts','Échauffement','Kihon, tous ensemble au compte','Techniques à deux','Rassemblement et saluts de fin'],'Le corps chauffe d’abord, les bases viennent avant les techniques.'],
  'jō chū ni ren zuki':[['Se mettre en kaisoku chūdan gamae','Jun zuki au niveau jōdan','Gyaku zuki au niveau chūdan','Revenir en kaisoku chūdan gamae'],'Jō puis chū : haut, puis milieu.']};
 const CQ=[
